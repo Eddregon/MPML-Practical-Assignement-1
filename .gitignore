@@ -1,1 +1,3 @@
-botnet_tot_syn_l.csv
+# Dataset
+data/*
+!data/.gitkeep
