@@ -4,24 +4,20 @@
 
 ## Step 1 — Set up the project together
 
-### 1. Create a shared GitHub repository
+### 1. Work from the shared GitHub repository
 
-Student 1 or Student 2:
-1. On [GitHub](https://github.com/new), create a **private** repository called `mpml-botnet-classifier`. Initialize it with a README.
-2. Go to **Settings → Collaborators → Add people** and invite the other student's GitHub account. The invited student accepts the invitation.
-3. Both students install Git and clone the same repository (replace `OWNER` with the repository owner's username):
-
-```bash
-git clone https://github.com/OWNER/mpml-botnet-classifier.git
-cd mpml-botnet-classifier
-```
+The shared repository already exists. Both students work from a clone of that repository. Run the Docker commands below from the repository root, `MPML-Practical-Assignement-1`.
 
 The repository should eventually contain:
 
 ```text
-mpml-botnet-classifier/
+MPML-Practical-Assignement-1/
 ├── README.md                   # Setup and execution instructions
-├── Dockerfile                  # Shared Spark/Python environment
+├── Dockerfile                  # Course Dockerfile for Linux/Windows containers
+├── Dockerfile_mac              # Course Dockerfile for Apple Silicon
+├── requirements.txt            # Course Python dependencies
+├── entrypoint.sh               # Starts Jupyter
+├── test_spark.ipynb            # Course smoke test
 ├── .gitignore
 ├── .dockerignore
 ├── data/
@@ -65,60 +61,37 @@ results/
 __pycache__/
 ```
 
-### 2. Create and run the Docker environment
+### 2. Use the course Docker environment
 
-**Tools:** Docker Desktop (or Docker Engine on Linux), Git/GitHub, Python, PySpark, NumPy, JupyterLab and Matplotlib. Use Spark in local mode; no external cluster or Hadoop installation is needed.
+Both students use the Docker files supplied in the course's `Spark-Assignment` folder. This repository includes those files as supplied, including `requirements.txt`, `entrypoint.sh` and `test_spark.ipynb`. The course image uses Java 11, PySpark 3.5.5 and NumPy 2.2.1. Use this image for development, experiments and final validation. Record Docker as the environment used for the experiments, as requested in the P1 brief (p. 3).
 
-Both students start Docker. On Windows, use Docker Desktop with Linux containers (WSL 2 backend recommended). If the professor supplied a Dockerfile for the previous practical, reuse it and commit it. Otherwise, one student creates the following `Dockerfile` (no extension) at the root of the repository:
-
-```dockerfile
-FROM python:3.11-slim-bookworm
-
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    openjdk-17-jre-headless procps \
-    && rm -rf /var/lib/apt/lists/*
-
-RUN pip install --no-cache-dir pyspark==3.5.7 numpy==1.26.4 \
-    jupyterlab==4.3.5 ipykernel==6.29.5 matplotlib==3.9.2
-
-ENV SPARK_LOCAL_IP=127.0.0.1
-WORKDIR /opt/Spark-Assignment
-EXPOSE 8888
-CMD ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root"]
-```
-
-This is a proposed compatible environment, not a Dockerfile supplied by the professor. Keep the same versions on both computers. It must still be built and tested locally.
-
-One student commits the initial setup (README, Dockerfile, ignore files and `.gitkeep`):
+Start Docker Desktop (or Docker Engine on Linux) and build the image from the repository root. These commands use Bash or Zsh. On Windows, run them in WSL with Docker Desktop integration enabled.
 
 ```bash
-git add README.md Dockerfile .gitignore .dockerignore data/.gitkeep
-git commit -m "Set up shared Spark environment"
-git push origin main
+# Apple Silicon Mac
+docker build -f Dockerfile_mac -t mpml-p1-course .
+
+# Linux/Windows with Linux containers
+docker build -f Dockerfile -t mpml-p1-course .
 ```
 
-The other student runs `git pull origin main`. Then **both students**, from the repository root, run:
+Start Jupyter from the same directory.
 
 ```bash
-docker build -t spark-jupyter .
-docker run --rm --name mpml-spark -p 127.0.0.1:8888:8888 --mount "type=bind,source=${PWD},target=/opt/Spark-Assignment" spark-jupyter
+docker run --rm --name mpml-p1-course \
+  -p 127.0.0.1:8890:8888 \
+  -v "$PWD:/opt/local" \
+  mpml-p1-course
 ```
 
-- `docker build` creates the local image from the shared Dockerfile. Rebuild only when the environment changes. No need to push the image to GitHub.
-- `docker run` starts a container; the bind mount makes the local repository (including the ignored dataset) available inside it. Notebook changes are saved on the host computer.
-- Open the token URL printed in the terminal at `http://127.0.0.1:8888` (use the actual token). Create notebooks at the repository root and use paths such as `data/botnet_tot_syn_l.csv`.
-- Stop with `Ctrl+C` (confirm if asked), or `docker stop mpml-spark` in another terminal. Run the same command next time; the files are preserved.
+On an x86-64 machine, add `-e JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64` before the final `mpml-p1-course` argument. The supplied Dockerfile sets `JAVA_HOME` to the ARM64 Java path, so this runtime option points Spark to the JDK installed on x86-64 while keeping the course file as supplied.
 
-Quick Spark smoke test in a notebook (setup test only):
+- Open the Jupyter link printed in the terminal. Use host port `8890` in the address, keeping the rest of the URL and the token. Docker maps that port to Jupyter's port `8888` inside the container.
+- At the Jupyter root, open `test_spark.ipynb` and run all cells. The expected output is `result: 23`.
+- Open `local/` in Jupyter to work in the repository. The mounted folder contains the project's `data/` directory, so a notebook at the repository root can open `data/botnet_tot_syn_l.csv`. Edits under `local/` are saved on the host.
+- To stop Jupyter, run `docker stop mpml-p1-course` from another terminal. Use `docker run` again the next time. Rebuild the image when the course environment changes.
 
-```python
-from pyspark import SparkContext
-sc = SparkContext(master="local[2]", appName="MPML-test")
-print(sc.parallelize([1, 2, 3]).reduce(lambda a, b: a + b))  # 6
-sc.stop()
-```
-
-For the actual assignment use `textFile` and the allowed RDD methods only. `local[n]` sets the number of local execution threads (workers in the course terminology). Stop the existing SparkContext before creating a new one with a different configuration.
+**Next task:** Create a valid `logistic_regression.ipynb` in `local/` in place of the empty placeholder. Use it to check the input format and integrate `readFile → normalize → train → accuracy` on a small sample before running the full dataset. Keep the implementation in the agreed `src/` modules and use the RDD methods allowed by the brief. `local[n]` sets the number of local execution threads. Stop the active SparkContext before creating one with a different configuration.
 
 ### 3. Git workflow during development
 
@@ -188,7 +161,7 @@ Each student implements, runs, plots and writes the analysis of their own experi
 
 **Order:** Student 1 prepares Experiment 1 and Student 2 prepares/runs Experiment 2 first. Student 1 needs Experiment 2's optimal configuration and baseline timings before running Experiment 3. Student 2 then completes Experiments 4 and 5. Prepare scripts in parallel, but run timing benchmarks sequentially on the **same machine**.
 
-**Shared benchmark rules:** use the 1-million-row dataset and 10 gradient descent iterations. For Experiments 2–5, set learning rate to `1.5` and regularization to `0.0`. Agree on the same initial weights, timing boundaries, cache policy for Experiments 4–5 and number of repetitions; record actual partition counts and Docker CPU/RAM allocation. Measure the complete computation for caching comparisons (cache is lazy). Report machine core count and whether Docker/VM was used. Save the timing data and plots in `results/`.
+**Shared benchmark rules:** use the 1-million-row dataset and 10 gradient descent iterations. For Experiments 2–5, set learning rate to `1.5` and regularization to `0.0`. Agree on the same initial weights, timing boundaries, cache policy for Experiments 4–5 and number of repetitions; record actual partition counts and Docker CPU/RAM allocation. Measure the complete computation for caching comparisons (cache is lazy). Report the machine core count and that the experiments ran in Docker. Save the timing data and plots in `results/`.
 
 ## Step 5 — Final submission together
 
@@ -196,10 +169,10 @@ Each student implements, runs, plots and writes the analysis of their own experi
 - [ ] `cross_validation.ipynb`: complete cross-validation (Student 2, reviewed by Student 1).
 - [ ] `experiments.ipynb`: all five experiments, plots and a clean executed run (both).
 - [ ] `report.pdf`: methodology, environment, DAG, graphs and critical analysis (each writes their own experiments; both review).
-- [ ] Restart kernels and verify that all three notebooks run from top to bottom. Make the submitted notebooks self-contained, or include their shared `src/` modules if permitted. Keep the large dataset out of Git; follow the professor's submission rules for data files.
+- [ ] Start the course Docker image, restart the kernels and run all three notebooks from top to bottom before submission. Make the submitted notebooks self-contained, or include their shared `src/` modules if permitted. Keep the large dataset out of Git and follow the professor's submission rules for data files.
 
 **Points to clarify with the professor:** page 3 requires persistence for random fold assignments and a single disk read, but omits `cache/persist` from the allowed methods. The template also normalizes before splitting; ask whether to follow it exactly or fit normalization within each training fold to avoid leakage. Experiment 2 mentions two datasets although the report introduction specifies the large dataset only. Confirm these before final experiments.
 
 ---
 
-*Basis:* `LAST_VERSION_Practical Assesment Task_with-Reg. Botnet classifier_v7.0.pdf`, pp. 1–6. Git/Docker layout and task ownership are proposed team decisions. Technical references: [GitHub large-file limits](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) · [Spark 3.5.7 requirements](https://spark.apache.org/docs/3.5.7/).
+*Course sources:* `Practical Assesment Task_with-Reg. Botnet classifier_v7.0.pdf`, pp. 1–6, and the Docker files supplied in `Spark-Assignment`. The repository layout and task ownership are team decisions.
