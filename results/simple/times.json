@@ -1,0 +1,428 @@
+{
+ "exp2": [
+  {
+   "workers": 1,
+   "partitions": 1,
+   "cache": "none",
+   "times": [
+    124.78516018300002
+   ]
+  },
+  {
+   "workers": 2,
+   "partitions": 2,
+   "cache": "none",
+   "times": [
+    66.17517465400005
+   ]
+  },
+  {
+   "workers": 3,
+   "partitions": 3,
+   "cache": "none",
+   "times": [
+    44.47823256100003
+   ]
+  },
+  {
+   "workers": 4,
+   "partitions": 4,
+   "cache": "none",
+   "times": [
+    33.36786943200002
+   ]
+  },
+  {
+   "workers": 5,
+   "partitions": 5,
+   "cache": "none",
+   "times": [
+    28.19761280499995
+   ]
+  },
+  {
+   "workers": 6,
+   "partitions": 6,
+   "cache": "none",
+   "times": [
+    23.95462759499992
+   ]
+  },
+  {
+   "workers": 7,
+   "partitions": 7,
+   "cache": "none",
+   "times": [
+    21.33273021800005
+   ]
+  },
+  {
+   "workers": 8,
+   "partitions": 8,
+   "cache": "none",
+   "times": [
+    19.99586817599993
+   ]
+  },
+  {
+   "workers": 9,
+   "partitions": 9,
+   "cache": "none",
+   "times": [
+    19.842823299999964
+   ]
+  },
+  {
+   "workers": 10,
+   "partitions": 10,
+   "cache": "none",
+   "times": [
+    24.128019010999992
+   ]
+  },
+  {
+   "workers": 11,
+   "partitions": 11,
+   "cache": "none",
+   "times": [
+    23.540638468999987
+   ]
+  },
+  {
+   "workers": 12,
+   "partitions": 12,
+   "cache": "none",
+   "times": [
+    21.594862593000016
+   ]
+  },
+  {
+   "workers": 13,
+   "partitions": 13,
+   "cache": "none",
+   "times": [
+    20.755611884000018
+   ]
+  }
+ ],
+ "exp3b": [
+  {
+   "workers": 9,
+   "partitions": 9,
+   "cache": "none",
+   "times": [
+    22.915993093999987
+   ]
+  },
+  {
+   "workers": 9,
+   "partitions": 9,
+   "cache": "lines",
+   "times": [
+    20.895018635000042
+   ]
+  },
+  {
+   "workers": 9,
+   "partitions": 9,
+   "cache": "parsed",
+   "times": [
+    13.475704006
+   ]
+  },
+  {
+   "workers": 9,
+   "partitions": 9,
+   "cache": "normalized",
+   "times": [
+    12.239143506000005
+   ]
+  },
+  {
+   "workers": 9,
+   "partitions": 9,
+   "cache": "parsed+normalized",
+   "times": [
+    12.59946100600007
+   ]
+  }
+ ],
+ "exp3c": [
+  {
+   "workers": 1,
+   "partitions": 1,
+   "cache": "normalized",
+   "times": [
+    82.92011516299999
+   ]
+  },
+  {
+   "workers": 2,
+   "partitions": 2,
+   "cache": "normalized",
+   "times": [
+    44.64138277100005
+   ]
+  },
+  {
+   "workers": 3,
+   "partitions": 3,
+   "cache": "normalized",
+   "times": [
+    29.708903555000006
+   ]
+  },
+  {
+   "workers": 4,
+   "partitions": 4,
+   "cache": "normalized",
+   "times": [
+    21.95221684299986
+   ]
+  },
+  {
+   "workers": 5,
+   "partitions": 5,
+   "cache": "normalized",
+   "times": [
+    18.11318571600009
+   ]
+  },
+  {
+   "workers": 6,
+   "partitions": 6,
+   "cache": "normalized",
+   "times": [
+    15.788270048999948
+   ]
+  },
+  {
+   "workers": 7,
+   "partitions": 7,
+   "cache": "normalized",
+   "times": [
+    13.506201713999872
+   ]
+  },
+  {
+   "workers": 8,
+   "partitions": 8,
+   "cache": "normalized",
+   "times": [
+    12.63973867300001
+   ]
+  },
+  {
+   "workers": 9,
+   "partitions": 9,
+   "cache": "normalized",
+   "times": [
+    12.403856338999958
+   ]
+  },
+  {
+   "workers": 10,
+   "partitions": 10,
+   "cache": "normalized",
+   "times": [
+    12.510720381000056
+   ]
+  },
+  {
+   "workers": 11,
+   "partitions": 11,
+   "cache": "normalized",
+   "times": [
+    13.883433213999979
+   ]
+  },
+  {
+   "workers": 12,
+   "partitions": 12,
+   "cache": "normalized",
+   "times": [
+    13.807253173000163
+   ]
+  },
+  {
+   "workers": 13,
+   "partitions": 13,
+   "cache": "normalized",
+   "times": [
+    13.093242130000135
+   ]
+  }
+ ],
+ "exp4": [
+  {
+   "workers": 4,
+   "partitions": 1,
+   "cache": "none",
+   "times": [
+    122.36837951400003
+   ]
+  },
+  {
+   "workers": 4,
+   "partitions": 2,
+   "cache": "none",
+   "times": [
+    63.93914590300005
+   ]
+  },
+  {
+   "workers": 4,
+   "partitions": 3,
+   "cache": "none",
+   "times": [
+    43.62626210299982
+   ]
+  },
+  {
+   "workers": 4,
+   "partitions": 4,
+   "cache": "none",
+   "times": [
+    33.188652305999994
+   ]
+  },
+  {
+   "workers": 4,
+   "partitions": 5,
+   "cache": "none",
+   "times": [
+    53.06938469199986
+   ]
+  },
+  {
+   "workers": 4,
+   "partitions": 6,
+   "cache": "none",
+   "times": [
+    45.61885339600008
+   ]
+  },
+  {
+   "workers": 4,
+   "partitions": 7,
+   "cache": "none",
+   "times": [
+    39.854214060000004
+   ]
+  },
+  {
+   "workers": 4,
+   "partitions": 8,
+   "cache": "none",
+   "times": [
+    35.44141601599995
+   ]
+  }
+ ],
+ "exp5": [
+  {
+   "workers": 1,
+   "partitions": 2,
+   "cache": "none",
+   "times": [
+    120.31221792899987
+   ]
+  },
+  {
+   "workers": 2,
+   "partitions": 2,
+   "cache": "none",
+   "times": [
+    63.27302794599996
+   ]
+  },
+  {
+   "workers": 3,
+   "partitions": 2,
+   "cache": "none",
+   "times": [
+    63.95190481999998
+   ]
+  },
+  {
+   "workers": 4,
+   "partitions": 2,
+   "cache": "none",
+   "times": [
+    63.59744786300007
+   ]
+  },
+  {
+   "workers": 5,
+   "partitions": 2,
+   "cache": "none",
+   "times": [
+    62.09133548700015
+   ]
+  },
+  {
+   "workers": 6,
+   "partitions": 2,
+   "cache": "none",
+   "times": [
+    64.337497988
+   ]
+  },
+  {
+   "workers": 7,
+   "partitions": 2,
+   "cache": "none",
+   "times": [
+    63.32022948700023
+   ]
+  },
+  {
+   "workers": 8,
+   "partitions": 2,
+   "cache": "none",
+   "times": [
+    63.50373415199965
+   ]
+  },
+  {
+   "workers": 9,
+   "partitions": 2,
+   "cache": "none",
+   "times": [
+    63.23924815300006
+   ]
+  },
+  {
+   "workers": 10,
+   "partitions": 2,
+   "cache": "none",
+   "times": [
+    61.47562961099993
+   ]
+  },
+  {
+   "workers": 11,
+   "partitions": 2,
+   "cache": "none",
+   "times": [
+    62.11119136100024
+   ]
+  },
+  {
+   "workers": 12,
+   "partitions": 2,
+   "cache": "none",
+   "times": [
+    62.02222056999972
+   ]
+  },
+  {
+   "workers": 13,
+   "partitions": 2,
+   "cache": "none",
+   "times": [
+    61.665020778000326
+   ]
+  }
+ ]
+}
