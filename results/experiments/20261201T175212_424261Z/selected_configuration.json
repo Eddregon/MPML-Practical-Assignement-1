@@ -1,0 +1,6 @@
+{
+  "optimal_workers": 16,
+  "optimal_partitions": 16,
+  "best_caching_strategy": "parsed+normalized",
+  "best_overall_strategy": "parsed+normalized"
+}
