@@ -3,7 +3,6 @@ FROM ubuntu:22.04
 
 # Set environment variables
 ENV DEBIAN_FRONTEND=noninteractive
-ENV JAVA_HOME=/usr/lib/jvm/java-11-openjdk-arm64
 
 # Install dependencies
 RUN apt-get update && apt-get install -y \
@@ -12,6 +11,10 @@ RUN apt-get update && apt-get install -y \
     python3-pip \
     curl && \
     apt-get clean
+
+# Use the Java installation selected by Ubuntu on both AMD64 and ARM64.
+RUN ln -s "$(dirname "$(dirname "$(readlink -f /usr/bin/java)")")" /opt/java
+ENV JAVA_HOME=/opt/java
 
 # Install Kafka
 WORKDIR /opt

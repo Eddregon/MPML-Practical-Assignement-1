@@ -1,0 +1,22 @@
+name: mpml
+
+services:
+  jupyter:
+    build: .
+    image: mpml-p1-course
+    init: true
+    working_dir: /opt/local
+    ports:
+      - "127.0.0.1:8890:8888"
+    volumes:
+      - .:/opt/local
+    # Local development only: Jupyter is published on the host loopback address.
+    command:
+      - jupyter
+      - notebook
+      - --ip=0.0.0.0
+      - --port=8888
+      - --no-browser
+      - --allow-root
+      - --ServerApp.root_dir=/opt/local
+      - --IdentityProvider.token=
