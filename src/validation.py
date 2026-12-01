@@ -2,7 +2,7 @@ import random
 import numpy as np
 from pyspark import StorageLevel
 
-from src.mock_model import train_mock, accuracy_mock
+from src.model import train, accuracy
 
 
 def transform_data(rdd, num_blocks):
@@ -34,20 +34,22 @@ def cross_validation(RDD_Xy, num_blocks_cv, iterations, learning_rate, lambda_re
 
         train_data, test_data = get_block_data(data_cv, i)
 
-        w, b = train_mock(
+        w, b = train(
             train_data, iterations, learning_rate, lambda_reg
         )
 
-        acc = accuracy_mock(w, b, test_data)
+        acc = accuracy(w, b, test_data)
 
         print(f"Fold {i} accuracy: {acc:.4f}")
 
         accuracies.append(acc)
 
         # Debug: verify the size of each fold
-        print(f"Fold {i} : train={train_data.count()}, test={test_data.count()}")
+        # print(f"Fold {i} : train={train_data.count()}, test={test_data.count()}")
     
         
     avg_acc = np.mean(accuracies)
 
     print(f"Mean accuracy: {avg_acc:.4f}")
+
+    return avg_acc
