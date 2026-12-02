@@ -12,8 +12,7 @@ docker compose up -d
 On the first launch, Compose builds the image. The main Dockerfile detects the
 Java installation on both AMD64 and ARM64, including Apple Silicon Macs.
 
-Open http://localhost:8890 and select `logistic_regression.ipynb`,
-`cross_validation.ipynb`, or `experiments.ipynb`.
+Open http://localhost:8890 and select a notebook under `notebooks/`.
 
 For local development, this Compose configuration disables Jupyter token
 authentication and publishes the port only on `127.0.0.1`. Keep this address
@@ -47,9 +46,16 @@ to push to GitHub and is excluded by `.gitignore`.
 
 ## Deliverables
 
-- `logistic_regression.ipynb`: parallel implementation and executed pipeline.
-- `cross_validation.ipynb`: cross-validation and its outputs.
-- `experiments.ipynb`: experiments 1-5, outputs and figures.
-- `report.pdf`: experimental protocol, results and analysis.
+- [Parallel logistic regression](notebooks/logistic_regression.ipynb)
+- [Cross-validation](notebooks/cross_validation.ipynb)
+- [Experiments 1–5](notebooks/experiments_simple.ipynb)
+- [Experimental report (PDF)](docs/report.pdf) and [Markdown source](docs/report.md)
 
 Save the executed notebooks with their outputs before submitting them.
+
+## Project files
+
+- [Assignment brief](<docs/Practical Assesment Task_with-Reg. Botnet classifier_v7.0.pdf>) and [team roadmap](docs/MPML_Assignment_Roadmap.md)
+- [Spark smoke test](notebooks/support/test_spark.ipynb)
+- [Earlier experiments notebook](notebooks/archive/experiments.ipynb) and [its results analysis](docs/Interpretation_experiences.md)
+- `src/` contains the Python modules. `results/simple/` contains the figures and timings for the report. Earlier runs are under `results/experiments/`.

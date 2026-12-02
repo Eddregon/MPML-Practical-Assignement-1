@@ -101,7 +101,7 @@ présentés ci-dessous décrivent cette campagne ; leur significativité n'est p
 Quatre entraînements utilisent les mêmes données, les mêmes poids initiaux et
 dix mises à jour. La régularisation reste nulle ; seul le learning rate varie.
 
-![Évolution du coût selon le learning rate](results/experiments/20261201T175212_424261Z/exp1_learning_rate.png)
+![Évolution du coût selon le learning rate](../results/experiments/20261201T175212_424261Z/exp1_learning_rate.png)
 
 | Learning rate | Coût après 10 mises à jour |
 | --- | --- |
@@ -133,7 +133,7 @@ nécessaire pour atteindre un même niveau de coût.
 Le learning rate reste fixé à 1,5. Quatre valeurs de lambda sont comparées avec
 la même initialisation et dix mises à jour.
 
-![Évolution du coût selon la régularisation](results/experiments/20261201T175212_424261Z/exp1_lambda_reg.png)
+![Évolution du coût selon la régularisation](../results/experiments/20261201T175212_424261Z/exp1_lambda_reg.png)
 
 | Lambda | Coût régularisé après 10 mises à jour |
 | --- | --- |
@@ -170,7 +170,7 @@ n'est pas évaluée dans cette expérience.
 On impose `W = P = n` pour n de 1 à 17. Le nombre de partitions obtenu est
 vérifié. Les paramètres du modèle restent fixes : seul le parallélisme varie.
 
-![Temps et speed-up sans cache](results/experiments/20261201T175212_424261Z/exp2_performance_speedup.png)
+![Temps et speed-up sans cache](../results/experiments/20261201T175212_424261Z/exp2_performance_speedup.png)
 
 | Workers = partitions | Temps sans cache (s) | Speed-up T(1)/T(n) |
 | --- | --- | --- |
@@ -230,7 +230,7 @@ cache. Une mesure par point et une courbe aussi irrégulière ne suffisent pas �
 
 ### 3a. Lecture du DAG complet
 
-![DAG de la chaîne de calcul complète](results/experiments/20261201T175212_424261Z/exp3a_complete_dag.png)
+![DAG de la chaîne de calcul complète](../results/experiments/20261201T175212_424261Z/exp3a_complete_dag.png)
 
 Le fichier est lu, réparti en partitions, découpé en colonnes, puis converti en
 couples `(X, y)`. Un premier calcul parallèle produit les statistiques de
@@ -257,7 +257,7 @@ ce premier remplissage est bien inclus dans les durées comparées.
 
 ### 3b. Comparaison des placements à W = P = 16
 
-![Comparaison des stratégies de cache à seize workers et partitions](results/experiments/20261201T175212_424261Z/exp3b_cache_strategies.png)
+![Comparaison des stratégies de cache à seize workers et partitions](../results/experiments/20261201T175212_424261Z/exp3b_cache_strategies.png)
 
 | Stratégie | Appels cache() | Temps (s) | Réduction vs sans cache de cette expérience |
 | --- | --- | --- | --- |
@@ -306,7 +306,7 @@ pas interchangeables pour annoncer un pourcentage précis.
 
 ### 3c. Même balayage avec deux caches, comparé à la référence sans cache
 
-![Temps et speed-up avec et sans cache](results/experiments/20261201T175212_424261Z/exp3c_cache_vs_no_cache.png)
+![Temps et speed-up avec et sans cache](../results/experiments/20261201T175212_424261Z/exp3c_cache_vs_no_cache.png)
 
 | W = P | Sans cache (s) | Deux caches (s) | Gain du cache | Réduction du temps | Observation |
 | --- | --- | --- | --- | --- | --- |
@@ -375,7 +375,7 @@ Protocole : **W = 4, P de 1 à 8, sans cache**. Les autres paramètres et les bo
 
 **État : Terminée.**
 
-![Effet des partitions avec quatre workers](results/experiments/20261201T175212_424261Z/exp4_partitions.png)
+![Effet des partitions avec quatre workers](../results/experiments/20261201T175212_424261Z/exp4_partitions.png)
 
 | Partitions | Temps sans cache (s) |
 | --- | --- |
@@ -413,7 +413,7 @@ Protocole : **P = 2, W de 1 à 17, sans cache**. Les autres paramètres et les b
 
 **État : Terminée.**
 
-![Effet des workers avec deux partitions](results/experiments/20261201T175212_424261Z/exp5_workers.png)
+![Effet des workers avec deux partitions](../results/experiments/20261201T175212_424261Z/exp5_workers.png)
 
 | Workers | Temps sans cache (s) |
 | --- | --- |
@@ -529,18 +529,18 @@ Markdown interprète la campagne complète sans modifier ses mesures.
 
 ## 8. Sources et traçabilité
 
-- [Notebook des expériences](experiments.ipynb) : fonctions, paramètres,
+- [Notebook des expériences](../notebooks/archive/experiments.ipynb) : fonctions, paramètres,
   chronomètre, placement des caches et sorties d'exécution.
-- [Métadonnées de la campagne](results/experiments/20261201T175212_424261Z/environment.json).
-- [Coûts de l'expérience 1](results/experiments/20261201T175212_424261Z/exp1_costs.csv).
-- [Mesures brutes de toutes les expériences](results/experiments/20261201T175212_424261Z/timings.csv).
-- [Synthèse sans cache](results/experiments/20261201T175212_424261Z/exp2_no_cache_summary.csv).
-- [Synthèse des stratégies de cache](results/experiments/20261201T175212_424261Z/exp3_cache_strategies_summary.csv).
-- [Synthèse du balayage avec cache](results/experiments/20261201T175212_424261Z/exp3_cached_sweep_summary.csv).
-- [Comparaison cache / sans cache](results/experiments/20261201T175212_424261Z/exp3c_comparison.csv).
-- [Synthèse des partitions à quatre workers](results/experiments/20261201T175212_424261Z/exp4_partitions_summary.csv).
-- [Synthèse des workers à deux partitions](results/experiments/20261201T175212_424261Z/exp5_workers_summary.csv).
-- [Configuration sélectionnée par le notebook](results/experiments/20261201T175212_424261Z/selected_configuration.json).
+- [Métadonnées de la campagne](../results/experiments/20261201T175212_424261Z/environment.json).
+- [Coûts de l'expérience 1](../results/experiments/20261201T175212_424261Z/exp1_costs.csv).
+- [Mesures brutes de toutes les expériences](../results/experiments/20261201T175212_424261Z/timings.csv).
+- [Synthèse sans cache](../results/experiments/20261201T175212_424261Z/exp2_no_cache_summary.csv).
+- [Synthèse des stratégies de cache](../results/experiments/20261201T175212_424261Z/exp3_cache_strategies_summary.csv).
+- [Synthèse du balayage avec cache](../results/experiments/20261201T175212_424261Z/exp3_cached_sweep_summary.csv).
+- [Comparaison cache / sans cache](../results/experiments/20261201T175212_424261Z/exp3c_comparison.csv).
+- [Synthèse des partitions à quatre workers](../results/experiments/20261201T175212_424261Z/exp4_partitions_summary.csv).
+- [Synthèse des workers à deux partitions](../results/experiments/20261201T175212_424261Z/exp5_workers_summary.csv).
+- [Configuration sélectionnée par le notebook](../results/experiments/20261201T175212_424261Z/selected_configuration.json).
 - [Guide officiel Spark 3.5.5 : RDD, parallélisme et persistance](https://downloads.apache.org/spark/docs/3.5.5/rdd-programming-guide.html).
 
 Identifiant SHA-256 du dataset : `ce2b55421159d40902e15cee46929004df45062ee8f4ad972d20d7a2e61589d1`.

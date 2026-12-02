@@ -8,16 +8,16 @@
 
 The shared repository already exists. Both students work from a clone of that repository. Run the Docker commands below from the repository root, `MPML-Practical-Assignement-1`.
 
-The repository should eventually contain:
+The repository is organized as follows.
 
 ```text
 MPML-Practical-Assignement-1/
-├── README.md                   # Setup and execution instructions
-├── Dockerfile                  # Course Dockerfile for Linux/Windows containers
-├── Dockerfile_mac              # Course Dockerfile for Apple Silicon
+├── ReadMe.md                  # Setup and execution instructions
+├── compose.yaml               # Jupyter service
+├── Dockerfile                 # Docker image for AMD64 and ARM64
+├── Dockerfile_mac             # Course Dockerfile for Apple Silicon
 ├── requirements.txt            # Course Python dependencies
 ├── entrypoint.sh               # Starts Jupyter
-├── test_spark.ipynb            # Course smoke test
 ├── .gitignore
 ├── .dockerignore
 ├── data/
@@ -30,11 +30,16 @@ MPML-Practical-Assignement-1/
 ├── experiments/
 │   ├── student1.py             # Experiments 1 and 3
 │   └── student2.py             # Experiments 2, 4 and 5
-├── results/                    # Small timing CSVs and plots
-├── logistic_regression.ipynb   # Final notebook 1
-├── cross_validation.ipynb      # Final notebook 2
-├── experiments.ipynb           # Final notebook 3
-└── report.pdf                  # Final report
+├── results/                   # Timings and plots
+├── notebooks/
+│   ├── logistic_regression.ipynb
+│   ├── cross_validation.ipynb
+│   ├── experiments_simple.ipynb
+│   ├── archive/experiments.ipynb
+│   └── support/test_spark.ipynb
+└── docs/                      # Assignment brief, roadmap, and report
+    ├── report.md
+    └── report.pdf
 ```
 
 **Dataset:** both students download the professor's dataset separately (or share it privately if permitted) and put the same file in `data/`. Keep the original filename. Do not upload the dataset to GitHub: regular GitHub repositories reject individual files larger than 100 MiB, and the exact size of our CSV has not been checked. Git LFS is unnecessary for this project.
@@ -63,7 +68,7 @@ __pycache__/
 
 ### 2. Use the course Docker environment
 
-Both students use the Docker files supplied in the course's `Spark-Assignment` folder. This repository includes those files as supplied, including `requirements.txt`, `entrypoint.sh` and `test_spark.ipynb`. The course image uses Java 11, PySpark 3.5.5 and NumPy 2.2.1. Use this image for development, experiments and final validation. Record Docker as the environment used for the experiments, as requested in the P1 brief (p. 3).
+The repository provides the Docker environment and the course smoke test in `notebooks/support/test_spark.ipynb`. The image uses Java 11, PySpark 3.5.5 and NumPy 2.2.1. Use this image for development, experiments and final validation. Record Docker as the environment used for the experiments, as requested in the P1 brief (p. 3).
 
 Start Docker Desktop (or Docker Engine on Linux) and build the image from the repository root. These commands use Bash or Zsh. On Windows, run them in WSL with Docker Desktop integration enabled.
 
@@ -87,11 +92,11 @@ docker run --rm --name mpml-p1-course \
 On an x86-64 machine, add `-e JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64` before the final `mpml-p1-course` argument. The supplied Dockerfile sets `JAVA_HOME` to the ARM64 Java path, so this runtime option points Spark to the JDK installed on x86-64 while keeping the course file as supplied.
 
 - Open the Jupyter link printed in the terminal. Use host port `8890` in the address, keeping the rest of the URL and the token. Docker maps that port to Jupyter's port `8888` inside the container.
-- At the Jupyter root, open `test_spark.ipynb` and run all cells. The expected output is `result: 23`.
-- Open `local/` in Jupyter to work in the repository. The mounted folder contains the project's `data/` directory, so a notebook at the repository root can open `data/botnet_tot_syn_l.csv`. Edits under `local/` are saved on the host.
+- With the manual Docker command above, the image includes a copy of `test_spark.ipynb` at the Jupyter root. With [Docker Compose](../ReadMe.md), open `notebooks/support/test_spark.ipynb`. The expected output is `result: 23`.
+- Open `local/notebooks/` with the manual Docker command, or `notebooks/` with Docker Compose. The notebooks resolve data and results relative to the repository root. Edits to the mounted repository are saved on the host.
 - To stop Jupyter, run `docker stop mpml-p1-course` from another terminal. Use `docker run` again the next time. Rebuild the image when the course environment changes.
 
-**Next task:** Create a valid `logistic_regression.ipynb` in `local/` in place of the empty placeholder. Use it to check the input format and integrate `readFile → normalize → train → accuracy` on a small sample before running the full dataset. Keep the implementation in the agreed `src/` modules and use the RDD methods allowed by the brief. `local[n]` sets the number of local execution threads. Stop the active SparkContext before creating one with a different configuration.
+Open `notebooks/logistic_regression.ipynb` to follow the `readFile → normalize → train → accuracy` pipeline. Keep the implementation in the agreed `src/` modules and use the RDD methods allowed by the brief. `local[n]` sets the number of local execution threads. Stop the active SparkContext before creating one with a different configuration.
 
 ### 3. Git workflow during development
 
@@ -165,10 +170,10 @@ Each student implements, runs, plots and writes the analysis of their own experi
 
 ## Step 5 — Final submission together
 
-- [ ] `logistic_regression.ipynb`: complete parallel implementation (Student 1 + Student 2).
-- [ ] `cross_validation.ipynb`: complete cross-validation (Student 2, reviewed by Student 1).
-- [ ] `experiments.ipynb`: all five experiments, plots and a clean executed run (both).
-- [ ] `report.pdf`: methodology, environment, DAG, graphs and critical analysis (each writes their own experiments; both review).
+- [ ] `notebooks/logistic_regression.ipynb`: complete parallel implementation (Student 1 + Student 2).
+- [ ] `notebooks/cross_validation.ipynb`: complete cross-validation (Student 2, reviewed by Student 1).
+- [ ] `notebooks/experiments_simple.ipynb`: all five experiments, plots and a clean executed run (both).
+- [ ] `docs/report.pdf`: methodology, environment, DAG, graphs and critical analysis (each writes their own experiments; both review).
 - [ ] Start the course Docker image, restart the kernels and run all three notebooks from top to bottom before submission. Make the submitted notebooks self-contained, or include their shared `src/` modules if permitted. Keep the large dataset out of Git and follow the professor's submission rules for data files.
 
 **Points to clarify with the professor:** page 3 requires persistence for random fold assignments and a single disk read, but omits `cache/persist` from the allowed methods. The template also normalizes before splitting; ask whether to follow it exactly or fit normalization within each training fold to avoid leakage. Experiment 2 mentions two datasets although the report introduction specifies the large dataset only. Confirm these before final experiments.

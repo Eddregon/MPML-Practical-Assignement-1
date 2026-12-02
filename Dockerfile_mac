@@ -17,7 +17,7 @@ RUN apt-get update && apt-get install -y \
 WORKDIR /opt
 
 #Add assignment files
-COPY test_spark.ipynb ./test_spark.ipynb
+COPY notebooks/support/test_spark.ipynb ./test_spark.ipynb
 
 # Uprade pip and install dependencies
 RUN pip3 install --upgrade pip

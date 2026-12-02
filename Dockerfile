@@ -20,7 +20,7 @@ ENV JAVA_HOME=/opt/java
 WORKDIR /opt
 
 #Add assignment files
-COPY test_spark.ipynb ./test_spark.ipynb
+COPY notebooks/support/test_spark.ipynb ./test_spark.ipynb
 
 # Uprade pip and install dependencies
 RUN pip3 install --upgrade pip
